@@ -5,9 +5,7 @@ from sqlalchemy.orm import DeclarativeBase
 from src.config import config
 
 
-url = f"postgresql+asyncpg://{config.env_data.POSTGRES_USER}:{config.env_data.POSTGRES_PASSWORD}@localhost:5432/{config.env_data.POSTGRES_DB}"
-
-engine = create_async_engine(url = url, echo=True)
+engine = create_async_engine(url = config.env_data.DB_URL_ASYNC, echo=True)
 
 assync_session = sessionmaker(engine, class_=AsyncSession)
 
